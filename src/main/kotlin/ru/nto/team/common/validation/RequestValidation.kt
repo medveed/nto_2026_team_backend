@@ -7,10 +7,13 @@ import ru.nto.team.domain.RequestStatus
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import java.time.format.ResolverStyle
 
 object RequestValidation {
 
-    private val DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
+    private val DATE_FORMAT = DateTimeFormatter
+        .ofPattern("uuuu-MM-dd'T'HH:mm:ss")
+        .withResolverStyle(ResolverStyle.STRICT)
     private val PHONE = Regex("^\\+7\\d{10}$")
 
     data class Normalized(
@@ -48,8 +51,8 @@ object RequestValidation {
             errors["purpose"] = "must be between 5 and 200 characters"
         }
 
-        val from = parseDate(body.validFrom, errors, "validFrom")
-        val to = parseDate(body.validTo, errors, "validTo")
+        val from = parseDate(body.validFrom?.trim(), errors, "validFrom")
+        val to = parseDate(body.validTo?.trim(), errors, "validTo")
 
         if (from != null && from.isBefore(now)) {
             errors["validFrom"] = "must not be earlier than the current time"
