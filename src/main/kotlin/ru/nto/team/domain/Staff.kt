@@ -7,7 +7,6 @@ import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.Table
 
-// TODO: connect this class to staff using JPA; id is generated, code is unique.
 @Entity
 @Table(name = "staff")
 class Staff(

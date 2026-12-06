@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.RestController
 import ru.nto.team.CreateRequestBody
 import ru.nto.team.service.RequestService
 
-// TODO: complete request API behavior, responses and errors.
 @RestController
 @RequestMapping("/api/{code}/requests")
 class RequestController(private val service: RequestService) {

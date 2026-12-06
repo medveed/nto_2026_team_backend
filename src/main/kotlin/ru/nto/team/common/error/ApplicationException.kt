@@ -1,13 +1,31 @@
+
 package ru.nto.team.common.error
 
-sealed class ApplicationException(message: String) : RuntimeException(message)
+import org.springframework.http.HttpStatus
 
-// Staff
-class InvalidCodeFormatException : ApplicationException("Invalid code format")
-class StaffNotFoundException : ApplicationException("Unauthorized")
+sealed class ApplicationException(
+    val status: HttpStatus,
+    val errorMessage: String,
+) : RuntimeException(errorMessage)
 
-// Rerquests
-class InvalidStatusException : ApplicationException("Invalid status")
-class RequestNotFoundException : ApplicationException("Request not found")
-class DuplicateRequestException : ApplicationException("Duplicate request")
-class InvalidStatusTransitionException : ApplicationException("Invalid status transition")
+class InvalidCodeFormatException : ApplicationException(
+    HttpStatus.BAD_REQUEST, "Invalid code format")
+
+class StaffNotFoundException : ApplicationException(
+    HttpStatus.UNAUTHORIZED, "Unauthorized")
+
+class InvalidStatusException : ApplicationException(
+    HttpStatus.BAD_REQUEST, "Invalid status")
+
+class RequestNotFoundException : ApplicationException(
+    HttpStatus.NOT_FOUND, "Request not found")
+
+class DuplicateRequestException : ApplicationException(
+    HttpStatus.CONFLICT, "Duplicate request")
+
+class InvalidStatusTransitionException : ApplicationException(
+    HttpStatus.CONFLICT, "Invalid status transition")
+
+class ValidationFailedException(
+    val fieldErrors: Map<String, String>,
+) : RuntimeException("Validation failed")

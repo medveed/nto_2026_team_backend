@@ -1,6 +1,7 @@
 package ru.nto.team.service
 
 import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
 import ru.nto.team.common.error.InvalidCodeFormatException
 import ru.nto.team.common.error.StaffNotFoundException
 import ru.nto.team.common.validation.StaffCodeValidator
